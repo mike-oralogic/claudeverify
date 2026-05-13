@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oracle-db-compare"
+version = "1.0.0"
+description = "Row-level Oracle database comparison tool with hash-based diffing"
+requires-python = ">=3.9"
+dependencies = [
+    "oracledb>=2.0.0",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "jinja2>=3.1",
+    "tabulate>=0.9",
+    "tqdm>=4.65",
+    "colorama>=0.4.6",
+]
+
+[project.scripts]
+oracle-compare = "oracle_compare.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oracle_compare*"]

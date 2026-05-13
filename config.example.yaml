@@ -1,0 +1,39 @@
+# Oracle DB Comparison Tool - Example Configuration
+# Copy to config.yaml and fill in your connection details.
+
+source:
+  host: source-db-host
+  port: 1521
+  service_name: ORCL
+  user: app_user
+  password: secret
+  # dsn: "host:1521/ORCL"
+
+target:
+  host: target-db-host
+  port: 1521
+  service_name: ORCL
+  user: app_user
+  password: secret
+
+comparison:
+  tables:
+    - name: EMPLOYEES
+      schema: HR
+    - name: DEPARTMENTS
+      schema: HR
+    - name: ORDERS
+      schema: SALES
+      exclude_columns:
+        - MODIFIED_DATE
+  batch_size: 10000
+  parallel_tables: 4
+  hash_algorithm: md5
+
+report:
+  formats:
+    - html
+    - csv
+    - json
+  output_dir: ./reports
+  include_matching_rows: false
