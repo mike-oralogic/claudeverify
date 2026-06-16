@@ -1,0 +1,37 @@
+oracle:
+  user: ${ORACLE_USER}
+  password: ${ORACLE_PASSWORD}
+  dsn: ${ORACLE_DSN}
+  # Alternative to dsn:
+  # host: dbhost.example.com
+  # port: 1521
+  # service_name: ORCLPDB1
+  thick_mode: false
+  arraysize: 10000
+  prefetchrows: 10000
+  fetch_decimals: true
+  fetch_lobs_as_strings: true
+
+s3:
+  region: us-east-1
+  # access_key: ${AWS_ACCESS_KEY_ID}
+  # secret_key: ${AWS_SECRET_ACCESS_KEY}
+  # session_token: ${AWS_SESSION_TOKEN}
+  # endpoint_override: localhost:9000
+  # scheme: http
+
+export:
+  table: HR.EMPLOYEES
+  # query: |
+  #   select *
+  #   from hr.employees
+  output_uri: s3://my-bucket/oracle/hr/employees
+  rows_per_fetch: 10000
+  rows_per_file: 1000000
+  row_group_size: 100000
+  compression: zstd
+  part_prefix: part
+  column_name_case: lower
+  unconstrained_number_as: string
+  json_as_string: true
+  empty_file: true

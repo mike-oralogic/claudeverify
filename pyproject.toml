@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oracle-s3-parquet-exporter"
+version = "0.1.0"
+description = "Stream Oracle Database query results to S3 as Parquet part files."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "MikeP" }
+]
+dependencies = [
+  "oracledb>=2.0.0",
+  "pyarrow>=15.0.0",
+  "PyYAML>=6.0.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.5.0"
+]
+
+[project.scripts]
+oracle-s3-parquet-export = "oracle_s3_parquet_exporter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
